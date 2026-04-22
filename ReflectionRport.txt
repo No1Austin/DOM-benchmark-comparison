@@ -1,0 +1,18 @@
+Reflection report
+
+
+
+Final comparison table
+Framework	Render 100	       Render 500	Render 1000	   Update 50	Delete 50
+React	           151.60 ms	614.40 ms	477.30 ms	   1013.20 ms	922.90 ms
+Angular	           87.20 ms  	139.80 ms	182.50 ms	   14.70 ms	    26.10 ms
+Vue	               14.60 ms	    29.70 ms	29.50 ms	   15.30 ms	    12.60 ms
+Svelte	           9.30 ms	    20.20 ms	23.10 ms	   5.40 ms	    8.70 ms
+
+
+
+During this exercise, I learned how different front-end frameworks handle DOM updates and how their design affects performance. One challenge I faced was making sure that the applications in React, Angular, Vue, and Svelte all had the same features so the comparison would be fair. Another challenge was debugging setup issues, especially with Angular configuration and React timing logs. Measuring performance also required care because browser console warnings and repeated runs could make the results confusing.
+
+Each framework approached DOM updates differently. React uses a virtual DOM and component re-rendering, which made updates easier to manage, but in my benchmark it produced the slowest results. Angular was more structured and powerful, but it had more setup complexity. Vue’s reactive system made it straightforward to update the UI and it performed much better than React in my tests. Svelte showed the best performance because it compiles updates more directly and reduces runtime overhead.
+
+Based on my benchmark results, Svelte demonstrated the best performance in most scenarios, especially rendering, updating, and deleting tasks. Vue also performed very well and was close behind. Angular gave moderate performance, while React was the slowest in this project. Overall, this exercise showed me that framework architecture has a major effect on DOM performance and developer experience.

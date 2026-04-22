@@ -1,0 +1,39 @@
+<div class="container">
+  <h1>Angular To-Do Benchmark</h1>
+
+  <div class="controls">
+    <input type="text" placeholder="Task name" [(ngModel)]="taskName" />
+
+    <select [(ngModel)]="priority">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    @if (editingId) {
+    <button (click)="updateTask()">Update Task</button>
+    } @else {
+    <button (click)="addTask()">Add Task</button>
+    }
+  </div>
+
+  <div class="benchmarks">
+    <button (click)="loadTasks(100)">Render 100</button>
+    <button (click)="loadTasks(500)">Render 500</button>
+    <button (click)="loadTasks(1000)">Render 1000</button>
+    <button (click)="update50Tasks()">Update 50</button>
+    <button (click)="delete50Tasks()">Delete 50</button>
+  </div>
+
+  <ul class="task-list">
+    @for (task of tasks; track task.id) {
+    <li class="task-item">
+      <span>{{ task.name }} - <strong>{{ task.priority }}</strong></span>
+      <div>
+        <button (click)="startEdit(task)">Edit</button>
+        <button (click)="deleteTask(task.id)">Delete</button>
+      </div>
+    </li>
+    }
+  </ul>
+</div>
